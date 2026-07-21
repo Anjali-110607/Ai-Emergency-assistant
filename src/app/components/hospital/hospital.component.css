@@ -1,0 +1,12 @@
+.card{
+transition:.4s;
+border:none;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+h4{
+color:#dc3545;
+}

@@ -1,0 +1,24 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+import { HomeComponent } from './components/home/home.component';
+import { AboutComponent } from './components/about/about.component';
+import { EmergencyComponent } from './components/emergency/emergency.component';
+import { HospitalComponent } from './components/hospital/hospital.component';
+import { FirstAidComponent } from './components/first-aid/first-aid.component';
+import { ContactComponent } from './components/contact/contact.component';
+
+const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'about', component: AboutComponent },
+  { path: 'emergency', component: EmergencyComponent },
+  { path: 'hospital', component: HospitalComponent },
+  { path: 'first-aid', component: FirstAidComponent },
+  { path: 'contact', component: ContactComponent }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
