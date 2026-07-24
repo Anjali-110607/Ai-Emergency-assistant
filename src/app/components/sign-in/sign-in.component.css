@@ -1,0 +1,15 @@
+.card {
+  border: none;
+  border-radius: 15px;
+}
+
+form {
+  background: #f8f9fa;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+button:hover {
+  transform: scale(1.03);
+  transition: 0.3s;
+}

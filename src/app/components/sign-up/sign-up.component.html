@@ -1,0 +1,105 @@
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+
+      <div class="text-center mb-4">
+        <h1 class="text-danger fw-bold">Create Account</h1>
+        <p class="lead">Join AI Universal Emergency Assistant</p>
+      </div>
+
+      <div class="card shadow p-4">
+        <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+
+          <!-- Success Message -->
+          <div class="alert alert-success" *ngIf="successMessage">
+            {{ successMessage }}
+          </div>
+
+          <!-- Error Message -->
+          <div class="alert alert-danger" *ngIf="errorMessage && !successMessage">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Full Name -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Full Name</label>
+            <input
+              type="text"
+              class="form-control"
+              [class.is-invalid]="submitted && f['fullName'].errors"
+              formControlName="fullName"
+              placeholder="Enter your full name">
+            <div class="invalid-feedback" *ngIf="submitted && f['fullName'].errors">
+              Full Name is required.
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              [class.is-invalid]="submitted && f['email'].errors"
+              formControlName="email"
+              placeholder="Enter your email">
+            <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
+              <span *ngIf="f['email'].errors['required']">Email is required.</span>
+              <span *ngIf="f['email'].errors['email']">Please enter a valid email.</span>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              [class.is-invalid]="submitted && f['password'].errors"
+              formControlName="password"
+              placeholder="Create a strong password">
+            <div class="invalid-feedback" *ngIf="submitted && f['password'].errors">
+              <ul class="mb-0 ps-3">
+                <li *ngIf="f['password'].errors['required']">Password is required.</li>
+                <li *ngIf="f['password'].errors['minlength']">Must be at least 8 characters.</li>
+                <li *ngIf="f['password'].errors['pattern']">Must contain uppercase, lowercase, number &amp; special character.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Confirm Password</label>
+            <input
+              type="password"
+              class="form-control"
+              [class.is-invalid]="submitted && f['confirmPassword'].errors"
+              formControlName="confirmPassword"
+              placeholder="Confirm your password">
+            <div class="invalid-feedback" *ngIf="submitted && f['confirmPassword'].errors">
+              <span *ngIf="f['confirmPassword'].errors['required']">Confirm Password is required.</span>
+              <span *ngIf="f['confirmPassword'].errors['mismatch']">Passwords do not match.</span>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn btn-danger w-100 py-2 fw-bold"
+            [disabled]="isLoading">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status"></span>
+            {{ isLoading ? 'Creating Account...' : 'Sign Up' }}
+          </button>
+
+          <p class="text-center mt-3 mb-0">
+            Already have an account?
+            <a routerLink="/sign-in" class="text-danger fw-bold">Sign In</a>
+          </p>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+

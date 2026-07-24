@@ -7,6 +7,9 @@ import { EmergencyComponent } from './components/emergency/emergency.component';
 import { HospitalComponent } from './components/hospital/hospital.component';
 import { FirstAidComponent } from './components/first-aid/first-aid.component';
 import { ContactComponent } from './components/contact/contact.component';
+import { SignInComponent } from './components/sign-in/sign-in.component';
+import { SignUpComponent } from './components/sign-up/sign-up.component';
+import { AuthGuard } from './guards/auth.guard';
 
 const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -14,7 +17,10 @@ const routes: Routes = [
   { path: 'emergency', component: EmergencyComponent },
   { path: 'hospital', component: HospitalComponent },
   { path: 'first-aid', component: FirstAidComponent },
-  { path: 'contact', component: ContactComponent }
+  { path: 'contact', component: ContactComponent },
+  { path: 'sign-in', component: SignInComponent },
+  { path: 'sign-up', component: SignUpComponent },
+  { path: '**', redirectTo: '' }
 ];
 
 @NgModule({

@@ -1,11 +1,28 @@
 .navbar{
-    padding:15px;
+    padding:12px 15px;
+    white-space: nowrap;
+}
+
+.navbar .container{
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.navbar-nav{
+    flex-direction: row;
+    flex-shrink: 0;
+}
+
+.nav-item{
+    flex-shrink: 0;
 }
 
 .nav-link{
-    font-size:18px;
+    font-size:14px;
     font-weight:bold;
-    margin-left:15px;
+    margin-left:7px;
+    padding:6px 8px !important;
+    white-space: nowrap;
 }
 
 .nav-link:hover{
@@ -13,5 +30,33 @@
 }
 
 .navbar-brand{
-    font-size:24px;
+    font-size:20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right:10px;
+}
+
+@media (max-width: 991px){
+    .navbar{
+        padding:12px 15px;
+    }
+    .navbar .container{
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+    .navbar-nav{
+        flex-direction: column;
+    }
+    .nav-item{
+        flex-shrink: 1;
+    }
+    .nav-link{
+        font-size:16px;
+        margin-left:0;
+        padding:8px 0 !important;
+    }
+    .navbar-brand{
+        font-size:22px;
+        margin-right:0;
+    }
 }
