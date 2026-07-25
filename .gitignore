@@ -6,6 +6,13 @@
 /out-tsc
 /bazel-out
 
+# Root-level build artifacts (from previous builds)
+/index.html
+/favicon.ico
+/3rdpartylicenses.txt
+/*.js
+/*.css
+
 # Node
 /node_modules
 npm-debug.log

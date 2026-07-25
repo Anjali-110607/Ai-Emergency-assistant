@@ -1,62 +1,83 @@
-.navbar{
-    padding:12px 15px;
+.navbar-custom{
+    padding: 22px 30px;
     white-space: nowrap;
+    background: linear-gradient(135deg, #a81c1c 0%, #dc3545 100%);
+    border-bottom: 3px solid #ffc107;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-.navbar .container{
+.navbar-custom .container{
     flex-wrap: nowrap;
-    overflow-x: auto;
+    overflow-x: hidden;
 }
 
-.navbar-nav{
+.navbar-custom .navbar-nav{
     flex-direction: row;
     flex-shrink: 0;
+    align-items: center;
 }
 
-.nav-item{
+.navbar-custom .nav-item{
     flex-shrink: 0;
 }
 
-.nav-link{
-    font-size:14px;
-    font-weight:bold;
-    margin-left:7px;
-    padding:6px 8px !important;
+.navbar-custom .nav-link{
+    font-size: 15px;
+    font-weight: 600;
+    margin-left: 12px;
+    padding: 8px 12px !important;
     white-space: nowrap;
+    color: rgba(255,255,255,0.9) !important;
+    border-radius: 6px;
+    transition: all 0.3s ease;
 }
 
-.nav-link:hover{
-    color:yellow !important;
+.navbar-custom .nav-link:hover{
+    color: #ffc107 !important;
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-1px);
 }
 
-.navbar-brand{
-    font-size:20px;
+.navbar-custom .navbar-brand{
+    font-size: 24px;
+    font-weight: 700;
     white-space: nowrap;
     flex-shrink: 0;
-    margin-right:10px;
+    margin-right: 5px;
+    color: #ffffff !important;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.navbar-custom .navbar-brand:hover{
+    color: #ffc107 !important;
 }
 
 @media (max-width: 991px){
-    .navbar{
-        padding:12px 15px;
+    .navbar-custom{
+        padding: 15px 18px;
     }
-    .navbar .container{
+    .navbar-custom .container{
         flex-wrap: wrap;
         overflow-x: visible;
     }
-    .navbar-nav{
+    .navbar-custom .navbar-nav{
         flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        margin-top: 10px;
     }
-    .nav-item{
+    .navbar-custom .nav-item{
         flex-shrink: 1;
+        width: 100%;
     }
-    .nav-link{
-        font-size:16px;
-        margin-left:0;
-        padding:8px 0 !important;
+    .navbar-custom .nav-link{
+        font-size: 17px;
+        margin-left: 0;
+        padding: 10px 0 !important;
+        width: 100%;
     }
-    .navbar-brand{
-        font-size:22px;
-        margin-right:0;
+    .navbar-custom .navbar-brand{
+        font-size: 24px;
+        margin-right: 0;
     }
 }
