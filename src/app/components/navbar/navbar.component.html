@@ -1,71 +1,88 @@
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
 
-<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
   <div class="container">
 
-    <a class="navbar-brand fw-bold" routerLink="/">
+    <!-- Logo -->
+    <a class="navbar-brand" routerLink="/">
       🚑 AI Emergency
     </a>
 
-    <button class="navbar-toggler" type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarNav">
+    <!-- Mobile Button -->
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
 
       <span class="navbar-toggler-icon"></span>
 
     </button>
 
-    <div class="collapse navbar-collapse" id="navbarNav">
+    <!-- Menu -->
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
 
-      <ul class="navbar-nav ms-2">
+      <ul class="navbar-nav mx-auto">
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/">Home</a>
+          <a class="nav-link" routerLink="/" routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact:true}">
+             Home
+          </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/about">About</a>
+          <a class="nav-link" routerLink="/about" routerLinkActive="active">
+            About
+          </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/emergency">Emergency</a>
+          <a class="nav-link" routerLink="/hospital" routerLinkActive="active">
+            Hospitals
+          </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/hospital">Hospital</a>
+          <a class="nav-link" routerLink="/first-aid" routerLinkActive="active">
+            First Aid
+          </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLink="/first-aid">First Aid</a>
+          <a class="nav-link" routerLink="/contact" routerLinkActive="active">
+            Contact
+          </a>
         </li>
-
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/contact">Contact</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/sign-in">Sign In</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/sign-up">Sign Up</a>
-        </li>
-
-        <!-- Auth Links (Logged In) -->
-        <ng-container *ngIf="currentUser">
-          <li class="nav-item">
-            <span class="nav-link text-warning fw-bold">
-              👤 {{ currentUser.fullName }}
-            </span>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" style="cursor:pointer;" (click)="logout()">Logout</a>
-          </li>
-        </ng-container>
 
       </ul>
+
+      <!-- Before Login -->
+      <div class="d-flex align-items-center gap-2" *ngIf="!currentUser">
+
+        <a class="btn btn-signin" routerLink="/sign-in">
+          Sign In
+        </a>
+
+        <a class="btn btn-signup" routerLink="/sign-up">
+          Sign Up
+        </a>
+
+      </div>
+
+      <!-- After Login -->
+      <div class="d-flex align-items-center gap-2" *ngIf="currentUser">
+
+        <span class="user-name">
+          👤 {{currentUser.fullName}}
+        </span>
+
+        <button class="btn btn-signup" (click)="logout()">
+          Logout
+        </button>
+
+      </div>
 
     </div>
 
   </div>
-</nav>
 
+</nav>
